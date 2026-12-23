@@ -6,7 +6,7 @@ logs/*
 # Excepciones: mantener archivos .gitkeep para conservar la estructura de carpetas
 !data/G05/.gitkeep
 !results/G05/.gitkeep
-!logs/GO5/.gitkeep
+!logs/G05/.gitkeep
 
 # Excluir entornos virtuales, caches, archivos .zip, archivo .snakemake
 .venv/

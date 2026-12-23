@@ -18,11 +18,21 @@ rule download_hpo_genes:
         curl -fsSL "{params.url}" -o "{output}" 2>"{log}"
         """
 
+
 rule phenotype_match:
     # For each gene, how many of the patient's HPO terms (config["hpo_terms"]) it has
-    # TODO: input, log, conda, params and script
+    input:
+        hpo="resources/genes_to_phenotype.txt",
     output:
         "results/{group}/phenotype/gene_scores.tsv",
+    log:
+        "logs/{group}/phenotype_match.log",
+    conda:
+        "../envs/python.yaml"
+    params:
+        hpo_terms=config["hpo_terms"],
+    script:
+        "../scripts/phenotype_match.py"
 
 
 rule rank_candidates:

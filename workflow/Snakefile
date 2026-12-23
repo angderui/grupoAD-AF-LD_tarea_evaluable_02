@@ -1,0 +1,16 @@
+configfile: "config/config.yaml"
+
+
+include: "rules/common.smk"
+
+
+rule all:
+    input:
+        expand("results/{group}/candidates.tsv", group=config["group"]),
+        expand("results/{group}/plots/funnel.png", group=config["group"]),
+        # TODO (block B): the tables of results/{group}/models/, one per model, with expand()
+
+
+include: "rules/table.smk"
+include: "rules/filters.smk"
+include: "rules/ranking.smk"

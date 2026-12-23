@@ -1,0 +1,4 @@
+# Used automatically by `snakemake` when run from the project folder
+software-deployment-method: conda
+cores: 4
+printshellcmds: true

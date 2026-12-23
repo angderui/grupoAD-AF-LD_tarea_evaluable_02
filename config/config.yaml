@@ -1,0 +1,32 @@
+# Parameters of the analysis: change them here, never inside the scripts.
+
+group: "GXX"                         # TODO: your case code (G01 ... G10): data/{group}/ -> results/{group}/
+
+# HPO terms of the clinical history (data/{group}/historia_clinica.md)
+hpo_terms: []                        # TODO: e.g. ["HP:0001263", "HP:0001250"]
+hpo_genes_url: "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/genes_to_phenotype.txt"
+
+qc:                                  # applied to the three members of the trio
+  filter_pass: true                  # keep only FILTER == PASS
+  min_dp: 10
+  min_gq: 20
+  het_ab: [0.25, 0.75]               # allele balance accepted for 0/1 (both ends included)
+  hom_ab: 0.9                        # minimum allele balance for 1/1
+
+filters:
+  impacts: ["HIGH", "MODERATE"]      # VEP IMPACT kept (plus any ClinVar P/LP)
+  max_af_recessive: 0.01             # applied to every variant
+  max_af_dominant: 0.0001            # de novo model only
+
+models: ["de_novo", "recessive_hom", "comp_het"]
+
+ranking:
+  weights:                           # score = sum of the weights of what each variant has
+    clinvar_plp: 3                   # ClinVar pathogenic / likely pathogenic
+    impact_high: 2
+    impact_moderate: 1
+    revel: 1                         # REVEL >= revel_min
+    alphamissense: 1                 # am_class likely_pathogenic
+    phenotype: 3                     # x (patient HPO terms in the gene) / (patient HPO terms)
+  revel_min: 0.773                   # ClinGen calibration: PP3 moderate
+  top: 20                            # rows kept in results/candidates.tsv

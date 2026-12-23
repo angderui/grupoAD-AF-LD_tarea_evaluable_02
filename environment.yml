@@ -1,0 +1,7 @@
+name: tarea-evaluable-02
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - snakemake>=9
+  - graphviz          # dot: draw the rule graph

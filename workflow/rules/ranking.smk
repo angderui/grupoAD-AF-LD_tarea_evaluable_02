@@ -3,10 +3,20 @@
 
 rule download_hpo_genes:
     # Gene-phenotype associations of HPO (config["hpo_genes_url"])
-    # TODO: log, conda, params and shell (curl)
     output:
         "resources/genes_to_phenotype.txt",
-
+    log:
+        "logs/download_hpo_genes.log",
+    conda:
+        "../envs/curl.yaml"
+    params:
+        url=config["hpo_genes_url"],
+    retries: 3
+    shell:
+        """
+        mkdir -p "$(dirname {output})" "$(dirname {log})"
+        curl -fsSL "{params.url}" -o "{output}" 2>"{log}"
+        """
 
 rule phenotype_match:
     # For each gene, how many of the patient's HPO terms (config["hpo_terms"]) it has

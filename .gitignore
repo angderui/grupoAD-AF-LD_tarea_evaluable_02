@@ -2,13 +2,11 @@
 data/*
 results/*
 logs/*
-docs/*
 
 # Excepciones: mantener archivos .gitkeep para conservar la estructura de carpetas
-!data/raw/.gitkeep
-!results/.gitkeep
-!logs/.gitkeep
-!docs/.gitkeep
+!data/G05/.gitkeep
+!results/G05/.gitkeep
+!logs/GO5/.gitkeep
 
 # Excluir entornos virtuales, caches, archivos .zip, archivo .snakemake
 .venv/

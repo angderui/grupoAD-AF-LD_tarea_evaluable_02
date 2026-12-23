@@ -1,9 +1,9 @@
 # Parameters of the analysis: change them here, never inside the scripts.
 
-group: "GXX"                         # TODO: your case code (G01 ... G10): data/{group}/ -> results/{group}/
+group: "G05"                         # TODO: your case code (G01 ... G10): data/{group}/ -> results/{group}/
 
 # HPO terms of the clinical history (data/{group}/historia_clinica.md)
-hpo_terms: []                        # TODO: e.g. ["HP:0001263", "HP:0001250"]
+hpo_terms: ["HP:0002373", "HP:0002133", "HP:0002069", "HP:0002123", "HP:0011153", "HP:0002376", "HP:0001249", "HP:0000729", "HP:0001251", "HP:0002317"]                   
 hpo_genes_url: "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/genes_to_phenotype.txt"
 
 qc:                                  # applied to the three members of the trio

@@ -10,9 +10,18 @@ rule genotype_qc:
 
 rule frequency_impact:
     # Rare variants (config["filters"]) with HIGH/MODERATE impact or ClinVar P/LP
-    # TODO: input, log, conda, params and script
+    input:
+        table="results/{group}/filtered/qc.tsv",
     output:
         "results/{group}/filtered/rare_damaging.tsv",
+    log:
+        "logs/{group}/frequency_impact.log",
+    conda:
+        "../envs/python.yaml"
+    params:
+        filters=config["filters"],
+    script:
+        "../scripts/frequency_impact.py"
 
 
 rule inheritance:

@@ -8,9 +8,12 @@ from pathlib import Path
 import sys
 import pandas as pd
 
-# Redirect stdout and stderr to the Snakemake log file.
-log_fh = open(snakemake.log[0], "w", encoding="utf-8")
+# Redirect stdout and stderr to the Snakemake log file (line-buffered).
+log_path = Path(snakemake.log[0])
+log_path.parent.mkdir(parents=True, exist_ok=True)
+log_fh = open(log_path, "w", encoding="utf-8", buffering=1)
 sys.stdout = sys.stderr = log_fh
+
 
 def gene_scores(g2p, patient_terms):
     """One row per gene with at least one patient term: number of distinct patient terms matched, their names and the diseases."""
@@ -61,3 +64,15 @@ def main(in_path, hpo_terms, out_path):
     out_file = Path(out_path)
     out_file.parent.mkdir(parents=True, exist_ok=True)
     scores.to_csv(out_file, sep="\t", index=False)
+
+
+try:
+    main(
+        snakemake.input.hpo,
+        snakemake.params.hpo_terms,
+        snakemake.output[0],
+    )
+finally:
+    sys.stdout.flush()
+    sys.stderr.flush()
+    log_fh.close()

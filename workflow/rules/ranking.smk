@@ -6,7 +6,7 @@ rule download_hpo_genes:
     output:
         "resources/genes_to_phenotype.txt",
     log:
-        "logs/download_hpo_genes.log",
+        expand("logs/{group}/download_hpo_genes.log", group=config["group"]),
     conda:
         "../envs/curl.yaml"
     params:

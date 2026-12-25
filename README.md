@@ -1,40 +1,120 @@
-# Tarea evaluable 02: variant prioritisation in a trio (Python skeleton)
+# Tarea Evaluable 02 - Priorización de variantes con Snakemake  
+*Bioinformática y Análisis Genómico - Grado en Bioquímica, 4º curso (2026/2027)*
 
-Skeleton of the Snakemake workflow. Rename the folder to `grupoXX_tarea_evaluable_02`
-and fill in everything marked `TODO`: the rules in `workflow/rules/` and the functions
-in `workflow/scripts/`. Only `vcf_to_table` is complete. The statement
-(`tarea_evaluable_02.pdf`) says what each step must do; replace this README with your
-own (group, case, language, how to run, Contributions).
+Flujo de trabajo en Snakemake que prioriza las posibles variantes causantes de la enfermedad de un probando a partir del exoma del trío. Aplica de forma sucesiva una serie de filtros: calidad del genotipo, frecuencia poblacional, efecto previsto, modelo de herencia en el trío y parecido con el fenotipo del paciente, y ordena las variantes resultantes según una puntuación. 
 
-## Data
+## Grupo
+| Miembro | Cuenta de GitHub |
+|---|---|
+| Ángela del Rocío De La Rosa Ruiz | @angderui |
+| Lucía Domínguez García | @Lusipu  |
+| Ana Elena Fernández Fernández | @anaelenaff |
 
-Unpack the package of your case into `data/` (it is not uploaded to GitHub):
+**Caso asignado:** G05
+
+## Lenguaje y software utilizado
+Todos los scripts del flujo están escritos en **Python**, utilizando **Snakemake** como gestor de flujos de trabajo y **Conda** como gestor de paquetes y entornos virtuales.
+
+## Instrucciones de ejecución del flujo
+Se necesita Linux, macOS o Windows con WSL, con Git y Conda instalados. También se necesita conexión a internet para crear los entornos en la primera ejecución de Snakemake, y para descargar las anotaciones gen-fenotipo de HPO. 
+
+### 1. Clonar el repositorio de GitHub y entrar en la carpeta
 
 ```bash
-mkdir -p data && tar -xzf GXX.tar.gz -C data/   # data/GXX/GXX.trio.vep.vcf.gz, .tbi, GXX.ped, ...
+git clone https://github.com/angderui/grupoAD-AF-LD_tarea_evaluable_02.git      
+cd grupoAD-AF-LD_tarea_evaluable_02                              
 ```
 
-Then set `group` and `hpo_terms` in `config/config.yaml`.
+### 2. Colocar los datos del caso
+La carpeta `G05.tar.gz` con los datos del caso se descarga del aula virtual, y debe copiarse sin descomprimir en la raíz del proyecto. Después, se ejecuta el siguiente comando: 
 
-## Run
+```bash
+mkdir -p data && tar -xzf G05.tar.gz -C data/                       
+```
+
+La carpeta `data/G05/` resultante debe contener:
+
+```
+G05.ped                            # pedigrí
+G05.trio.vep.vcf.gz ( + .tbi)      # exoma del trío, llamado y anotado
+historia_clinica.md                # historia del paciente, con sus síntomas en términos HPO
+informe_calidad.html               # informe de calidad del laboratorio (MultiQC)
+```
+
+### 3. Crear y activar el entorno mínimo con Snakemake
 
 ```bash
 conda env create -p ./.venv -f environment.yml
 conda activate ./.venv
-snakemake -n                 # dry-run
-snakemake                    # run (profile workflow/profiles/default: conda, 4 cores)
-snakemake --rulegraph | dot -Tpng > results/rulegraph.png
 ```
 
-The paths are written in each rule with the `{group}` wildcard; `rule all` sets it from
-`config/config.yaml`, so the outputs go to `results/GXX/` and the logs to `logs/GXX/`.
+### 4. Ejecutar el flujo desde la raíz del proyecto
+El perfil `workflow/profiles/default/config.yaml` activa Conda y fija el número de núcleos en 4, así que basta con lanzar `snakemake` para la ejecución del proyecto. 
 
-## Layout
+```bash
+snakemake -n                                                 # dry-run: qué se va a ejecutar
+snakemake                                                    # ejecutar
+snakemake results/G05/filtered/qc.tsv                        # ejecutar solo hasta una salida
+snakemake --rulegraph | dot -Tpng > results/rulegraph.png    # grafo de reglas
+snakemake --lint                                             # revisar buenas prácticas
+```
+
+## Estructura del proyecto
 
 ```
-config/config.yaml          parameters (group, HPO terms, thresholds, score weights)
-workflow/Snakefile          rule all + include
-workflow/rules/             table.smk (done), filters.smk, ranking.smk, common.smk
-workflow/scripts/           one Python script per rule; common.py with shared helpers
-workflow/envs/              conda environments of the rules
+grupoAD-AF-LD_tarea_evaluable_02
+├── README.md  
+├── GITHUB.txt                                # enlace al repositorio
+├── informe.pdf
+├── environment.yml                           # .yml del entorno de Conda mínimo para lanzar Snakemake
+├── .gitignore    
+├── config/
+│   └── config.yaml                           # parámetros (grupo, términos HPO, umbrales y pesos)
+├── data/G05                                  # datos del caso: G05.ped, G05.trio.vep.vcf.gz (+ .tbi), historia_clinica.md e informe_calidad.html
+├── logs/G05                                  # generado por el flujo: un log por regla 
+├── resources/                                # generado por el flujo: anotaciones gen-fenotipo de HPO
+├── results/G05                               # generado por el flujo
+├── workflow/
+│   ├── Snakefile                             # rule all + include
+│   ├── envs/                                 # entornos Conda de las reglas (bcftools, curl, python)
+│   ├── profiles/default/config.yaml          # opciones de ejecución por defecto (Conda, 4 núcleos).
+│   ├── rules/                                # common.smk, table.smk, filters.smk, ranking.smk            
+│   └── scripts/                              # un script por regla; common.py con funciones auxiliares compartidas
 ```
+
+## Dónde quedan los resultados
+Todo lo que genera el flujo está en `results/G05`, `logs/G05` y `resources/`. 
+
+| Resultado | Ruta |
+|---|---|  
+
+TODO
+
+## Decisiones metodológicas
+- TODO
+
+## Contribuciones
+El reparto de tareas entre los miembros del grupo es el siguiente: 
+
+
+TODO: Añadir quién hace el Bloque E
+
+### Ángela del Rocío De La Rosa Ruiz (@angderui) 
+- Estructura inicial del proyecto.
+- Regla `frequency_impact` y su script (Bloque C).
+- Reglas `download_hpo_genes`, `phenotype_match`, `rank_candidates` y `funnel_plot`, con sus scripts (Bloque C).
+- Secciones del informe (Bloque D): TODO
+
+### Lucía Domínguez García (@Lusipu) 
+- Regla `inheritance` con el comodín `{model}` y su script: modelos `de_novo`, `recessive_hom` y `comp_het` (Bloque B).
+- Secciones del informe (Bloque D): TODO
+
+### Ana Elena Fernández Fernández (@anaelenaff) 
+- Configuración del `Snakefile`: `wildcard_constraints` y uso de `expand` (Bloque B)
+- Funciones comunes: lectura de roles del PED y lectura de tablas como texto (Bloque A).
+- Regla `genotype_qc` en `filters.smk` y su script, incluidos la normalización de GT y el balance alélico (Bloque A).
+- README.md completo (Bloque A)
+- Creación de `GITHUB.txt` con el enlace al repositorio de GitHub.
+- Secciones del informe (Bloque D): TODO 
+
+TODO: Revisar contribuciones cuando esté el trabajo más avanzado

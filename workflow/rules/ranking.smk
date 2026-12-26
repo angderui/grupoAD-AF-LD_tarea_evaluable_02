@@ -37,9 +37,22 @@ rule phenotype_match:
 
 rule rank_candidates:
     # Variants of the three models with their score (config["ranking"]), best first
-    # TODO: input (all the models, with expand(), and the gene scores), log, conda, params and script
+    input:
+        models=expand("results/{{group}}/models/{model}.tsv", model=config["models"]),
+        gene_scores="results/{group}/phenotype/gene_scores.tsv",
     output:
         "results/{group}/candidates.tsv",
+    log:
+        "logs/{group}/rank_candidates.log",
+    conda:
+        "../envs/python.yaml"
+    params:
+        weights=config["ranking"]["weights"],
+        revel_min=config["ranking"]["revel_min"],
+        top=config["ranking"]["top"],
+        n_hpo_terms=len(config["hpo_terms"]),
+    script:
+        "../scripts/rank_candidates.py"
 
 
 rule funnel_plot:

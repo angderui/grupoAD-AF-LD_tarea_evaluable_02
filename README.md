@@ -119,7 +119,7 @@ TODO: Añadir quién hace el Bloque E
 
 ### Ana Elena Fernández Fernández (@anaelenaff) 
 - Configuración del `Snakefile`: `wildcard_constraints` y uso de `expand` (Bloque B)
-- Funciones comunes: lectura de roles del PED y lectura de tablas como texto (Bloque A).
+- Funciones comunes del script `common.py`: lectura de roles del PED y lectura de tablas como texto.
 - Regla `genotype_qc` en `filters.smk` y su script, incluidos la normalización de GT y el balance alélico (Bloque A).
 - README.md completo (Bloque A)
 - Creación de `GITHUB.txt` con el enlace al repositorio de GitHub.

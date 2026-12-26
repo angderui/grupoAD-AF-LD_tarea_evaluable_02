@@ -29,7 +29,7 @@ cd grupoAD-AF-LD_tarea_evaluable_02
 La carpeta `G05.tar.gz` con los datos del caso se descarga del aula virtual, y debe copiarse sin descomprimir en la raíz del proyecto. Después, se ejecuta el siguiente comando: 
 
 ```bash
-mkdir -p data && tar -xzf G05.tar.gz -C data/                       
+mkdir -p data && tar -xzf G05.tar.gz -C data/                    
 ```
 
 La carpeta `data/G05/` resultante debe contener:
@@ -86,9 +86,17 @@ grupoAD-AF-LD_tarea_evaluable_02
 Todo lo que genera el flujo está en `results/G05`, `logs/G05` y `resources/`. 
 
 | Resultado | Ruta |
-|---|---|  
-
-TODO
+|---|---|
+| Tabla de variantes obtenida del VCF | `results/G05/table.tsv.gz` |
+| Variantes que superan el control de calidad | `results/G05/filtered/qc.tsv` |
+| Variantes raras con efecto o ClinVar | `results/G05/filtered/rare_damaging.tsv` |
+| Variantes de cada modelo de herencia | `results/G05/models/{model}.tsv` |
+| Puntuación de fenotipo por gen | `results/G05/phenotype/gene_scores.tsv` |
+| Candidatas ordenadas por puntuación | `results/G05/candidates.tsv` |
+| Embudo de filtrado (tabla y figura) | `results/G05/plots/funnel.tsv` y `results/G05/plots/funnel.png` |
+| Grafo de reglas | `results/rulegraph.png` |
+| Anotaciones gen-fenotipo descargadas | `resources/genes_to_phenotype.txt` |
+| Registros de ejecución | `logs/G05/` |
 
 ## Decisiones metodológicas
 - TODO

@@ -15,9 +15,13 @@ def read_ped(path):
 
 def to_float(values):
     """VEP text values (pd.Series) to floats: "" or "." -> NaN; several values ("0.1&0.3") -> the largest."""
-    raise NotImplementedError
+    text = values.str.split("&", expand = True) # aeparate 0.1&0.3 in two columns
+    return text.apply(pd.to_numeric, errors = "coerce").max(axis = 1) 
+    # Convert all text to a numeric format (including the ".") and 
+    # select the maximum value horizontally.
 
 
 def is_clinvar_plp(clnsig):
     """True if a ClinVar_CLNSIG value is pathogenic or likely pathogenic, without conflicting interpretations."""
-    raise NotImplementedError
+    text = clnsig.lower()
+    return "pathogenic" in text and "conflicting" not in text and "benign" not in text

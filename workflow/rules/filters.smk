@@ -3,9 +3,19 @@
 
 rule genotype_qc:
     # Variants carried by the proband whose genotypes pass the QC (config["qc"]) in the trio
-    # TODO: input (the table and the PED of the case), log, conda, params and script
+    input:
+        table="results/{group}/table.tsv.gz", 
+        ped="data/{group}/{group}.ped",
+    log:
+        "logs/{group}/genotype_qc.log",
+    conda:
+        "../envs/python.yaml"
+    params:
+        qc=config["qc"],
+    script:
+        "../scripts/genotype_qc.py",
     output:
-        "results/{group}/filtered/qc.tsv",
+        "results/{group}/filtered/qc.tsv"
 
 
 rule frequency_impact:

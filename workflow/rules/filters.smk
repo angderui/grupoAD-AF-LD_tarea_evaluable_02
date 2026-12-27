@@ -6,6 +6,8 @@ rule genotype_qc:
     input:
         table="results/{group}/table.tsv.gz", 
         ped="data/{group}/{group}.ped",
+    output:
+        "results/{group}/filtered/qc.tsv",
     log:
         "logs/{group}/genotype_qc.log",
     conda:
@@ -13,9 +15,8 @@ rule genotype_qc:
     params:
         qc=config["qc"],
     script:
-        "../scripts/genotype_qc.py",
-    output:
-        "results/{group}/filtered/qc.tsv"
+        "../scripts/genotype_qc.py"
+   
 
 
 rule frequency_impact:

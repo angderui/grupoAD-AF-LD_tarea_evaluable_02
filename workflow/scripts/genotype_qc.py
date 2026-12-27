@@ -20,7 +20,7 @@ sys.stdout = sys.stderr = log
 table = snakemake.input.table
 ped = snakemake.input.ped
 qc = snakemake.params.qc # dict
-ouput = snakemake.output[0]
+output = snakemake.output[0]
 
 
 def normalise_gt(gt):

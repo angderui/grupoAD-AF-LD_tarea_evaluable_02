@@ -58,6 +58,20 @@ rule rank_candidates:
 rule funnel_plot:
     # How many variants are left after each step
     # TODO: input (the table of every step), log, conda, params (the model names, to label the steps) and script
+    input:
+        table="results/{group}/table.tsv.gz",
+        qc="results/{group}/filtered/qc.tsv",
+        rare_damaging="results/{group}/filtered/rare_damaging.tsv",
+        models=expand("results/{{group}}/models/{model}.tsv", model=config["models"]),
+        candidates="results/{group}/candidates.tsv",
     output:
         table="results/{group}/plots/funnel.tsv",
         plot="results/{group}/plots/funnel.png",
+    log:
+        "logs/{group}/funnel_plot.log",
+    conda:
+        "../envs/python.yaml"
+    params:
+        models=config["models"],
+    script:
+        "../scripts/funnel_plot.py"

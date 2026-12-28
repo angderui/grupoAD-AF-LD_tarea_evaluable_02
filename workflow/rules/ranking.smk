@@ -57,7 +57,6 @@ rule rank_candidates:
 
 rule funnel_plot:
     # How many variants are left after each step
-    # TODO: input (the table of every step), log, conda, params (the model names, to label the steps) and script
     input:
         table="results/{group}/table.tsv.gz",
         qc="results/{group}/filtered/qc.tsv",

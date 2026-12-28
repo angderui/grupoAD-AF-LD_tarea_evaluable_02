@@ -176,7 +176,7 @@ def main(model_paths, genes_path, weights, revel_min, n_terms, top, out_path):
 try:
     main(
         snakemake.input.models,
-        snakemake.input.genes,
+        snakemake.input.gene_scores,
         snakemake.params.weights,
         snakemake.params.revel_min,
         snakemake.params.n_terms,

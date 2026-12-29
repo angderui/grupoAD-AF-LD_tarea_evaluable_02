@@ -37,7 +37,7 @@ def main(in_path, filters, out_path):
     print(f"Input variants: {len(df)}")
 
     max_af = to_float(df["MAX_AF"]).fillna(0.0)
-    clinvar_plp = is_clinvar_plp(df["ClinVar_CLNSIG"])
+    clinvar_plp = df["ClinVar_CLNSIG"].apply(is_clinvar_plp)
 
     df["max_af"] = max_af
     df["clinvar_plp"] = clinvar_plp

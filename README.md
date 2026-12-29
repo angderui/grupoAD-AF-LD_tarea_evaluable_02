@@ -89,6 +89,7 @@ Todo lo que genera el flujo está en `results/G05`, `logs/G05` y `resources/`.
 |---|---|
 | Tabla de variantes obtenida del VCF | `results/G05/table.tsv.gz` |
 | Variantes que superan el control de calidad | `results/G05/filtered/qc.tsv` |
+
 | Variantes raras con efecto o ClinVar | `results/G05/filtered/rare_damaging.tsv` |
 | Variantes de cada modelo de herencia | `results/G05/models/{model}.tsv` |
 | Puntuación de fenotipo por gen | `results/G05/phenotype/gene_scores.tsv` |
@@ -118,10 +119,11 @@ TODO: Añadir quién hace el Bloque E
 - Secciones del informe (Bloque D): TODO
 
 ### Ana Elena Fernández Fernández (@anaelenaff) 
-- Configuración del `Snakefile`: `wildcard_constraints` y uso de `expand` (Bloque B)
+- Configuración del `Snakefile`: Añadir `results/{group}/models/{model}.tsv` con expand (Bloque B).
+- `wildcard_constraints` en common.smk para `model` (Bloque B).
 - Funciones comunes del script `common.py`: `read_ped`, `to_float` y `is_clinvar_plp`.
 - Regla `genotype_qc` en `filters.smk` y su script `genotype_qc.py` (Bloque A).
-- README.md completo (Bloque A)
+- README.md completo (Bloque A).
 - Creación de `GITHUB.txt` con el enlace al repositorio de GitHub.
 - Secciones del informe (Bloque D): TODO 
 

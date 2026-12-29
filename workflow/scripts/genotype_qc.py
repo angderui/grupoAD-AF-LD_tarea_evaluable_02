@@ -30,7 +30,7 @@ def normalise_gt(gt):
 
 
 def allele_balance(ad):
-    """Fraction of ALT reads, alt / (ref + alt), from an AD column such as "15,14"."""
+    """Fraction of ALT reads, alt / (ref + alt), from an AD column (pd.Series) such as "15,14"."""
     parts = ad.str.split(",", expand=True).reindex(columns=[0, 1]) # Two columns
     ref = pd.to_numeric(parts[0], errors="coerce")
     alt = pd.to_numeric(parts[1], errors="coerce")

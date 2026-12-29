@@ -26,11 +26,12 @@ cd grupoAD-AF-LD_tarea_evaluable_02
 ```
 
 ### 2. Colocar los datos del caso
-La carpeta `G05.tar.gz` con los datos del caso se descarga del aula virtual, y debe copiarse sin descomprimir en la raíz del proyecto. Después, se ejecuta el siguiente comando: 
+El archivo `G05.tar.gz` con los datos del caso se descarga del aula virtual. Desde la raíz del proyecto, se ejecuta el siguiente comando, sustituyendo `~/Descargas` por la ruta de la carpeta donde se haya guardado:
 
 ```bash
-mkdir -p data && tar -xzf G05.tar.gz -C data/                    
+mkdir -p data && tar -xzf ~/Descargas/G05.tar.gz -C data/                    
 ```
+
 
 La carpeta `data/G05/` resultante debe contener:
 
@@ -109,7 +110,7 @@ El reparto de tareas entre los miembros del grupo es el siguiente:
 TODO: Añadir quién hace el Bloque E
 
 ### Ángela del Rocío De La Rosa Ruiz (@angderui) 
-- Estructura inicial del proyecto.
+- Inicialización del proyecto: creación del repositorio en GitHub y estructura inicial.
 - Regla `frequency_impact` y su script (Bloque C).
 - Reglas `download_hpo_genes`, `phenotype_match`, `rank_candidates` y `funnel_plot`, con sus scripts (Bloque C).
 - Secciones del informe (Bloque D): TODO
@@ -119,6 +120,7 @@ TODO: Añadir quién hace el Bloque E
 - Secciones del informe (Bloque D): TODO
 
 ### Ana Elena Fernández Fernández (@anaelenaff) 
+- Inicialización del proyecto: Configuración del `.gitignore` y arhcivos `.gitkeep`.
 - Configuración del `Snakefile`: Añadir `results/{group}/models/{model}.tsv` con expand (Bloque B).
 - `wildcard_constraints` en common.smk para `model` (Bloque B).
 - Funciones comunes del script `common.py`: `read_ped`, `to_float` y `is_clinvar_plp`.

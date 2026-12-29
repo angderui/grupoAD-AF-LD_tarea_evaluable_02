@@ -179,7 +179,7 @@ try:
         snakemake.input.gene_scores,
         snakemake.params.weights,
         snakemake.params.revel_min,
-        snakemake.params.n_terms,
+        snakemake.params.n_hpo_terms,
         snakemake.params.top,
         snakemake.output[0],
     )

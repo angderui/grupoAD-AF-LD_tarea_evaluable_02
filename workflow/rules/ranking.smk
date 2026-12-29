@@ -3,28 +3,74 @@
 
 rule download_hpo_genes:
     # Gene-phenotype associations of HPO (config["hpo_genes_url"])
-    # TODO: log, conda, params and shell (curl)
     output:
         "resources/genes_to_phenotype.txt",
+    log:
+        expand("logs/{group}/download_hpo_genes.log", group=config["group"]),
+    conda:
+        "../envs/curl.yaml"
+    params:
+        url=config["hpo_genes_url"],
+    retries: 3
+    shell:
+        """
+        mkdir -p "$(dirname {output})" "$(dirname {log})"
+        curl -fsSL "{params.url}" -o "{output}" 2>"{log}"
+        """
 
 
 rule phenotype_match:
     # For each gene, how many of the patient's HPO terms (config["hpo_terms"]) it has
-    # TODO: input, log, conda, params and script
+    input:
+        hpo="resources/genes_to_phenotype.txt",
     output:
         "results/{group}/phenotype/gene_scores.tsv",
+    log:
+        "logs/{group}/phenotype_match.log",
+    conda:
+        "../envs/python.yaml"
+    params:
+        hpo_terms=config["hpo_terms"],
+    script:
+        "../scripts/phenotype_match.py"
 
 
 rule rank_candidates:
     # Variants of the three models with their score (config["ranking"]), best first
-    # TODO: input (all the models, with expand(), and the gene scores), log, conda, params and script
+    input:
+        models=expand("results/{{group}}/models/{model}.tsv", model=config["models"]),
+        gene_scores="results/{group}/phenotype/gene_scores.tsv",
     output:
         "results/{group}/candidates.tsv",
+    log:
+        "logs/{group}/rank_candidates.log",
+    conda:
+        "../envs/python.yaml"
+    params:
+        weights=config["ranking"]["weights"],
+        revel_min=config["ranking"]["revel_min"],
+        top=config["ranking"]["top"],
+        n_hpo_terms=len(config["hpo_terms"]),
+    script:
+        "../scripts/rank_candidates.py"
 
 
 rule funnel_plot:
     # How many variants are left after each step
-    # TODO: input (the table of every step), log, conda, params (the model names, to label the steps) and script
+    input:
+        table="results/{group}/table.tsv.gz",
+        qc="results/{group}/filtered/qc.tsv",
+        rare_damaging="results/{group}/filtered/rare_damaging.tsv",
+        models=expand("results/{{group}}/models/{model}.tsv", model=config["models"]),
+        candidates="results/{group}/candidates.tsv",
     output:
         table="results/{group}/plots/funnel.tsv",
         plot="results/{group}/plots/funnel.png",
+    log:
+        "logs/{group}/funnel_plot.log",
+    conda:
+        "../envs/python.yaml"
+    params:
+        models=config["models"],
+    script:
+        "../scripts/funnel_plot.py"

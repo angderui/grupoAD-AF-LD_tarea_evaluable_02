@@ -8,7 +8,10 @@ rule all:
     input:
         expand("results/{group}/candidates.tsv", group=config["group"]),
         expand("results/{group}/plots/funnel.png", group=config["group"]),
-        # TODO (block B): the tables of results/{group}/models/, one per model, with expand()
+        expand("results/{group}/models/{model}.tsv", 
+               group=config["group"], 
+               model=MODELS,
+        ),
 
 
 include: "rules/table.smk"

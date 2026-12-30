@@ -15,9 +15,12 @@ rule download_hpo_genes:
     shell:
         """
         mkdir -p "$(dirname "{output}")" "$(dirname "{log}")"
+        tmp_file="{output}.tmp.$$"
+        trap 'rm -f "$tmp_file"' EXIT
         {{
-            printf "=== attempt %s (retry=%s) ===\\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "{retries}"
-            curl -fsSL "{params.url}" -o "{output}"
+            printf "=== attempt %s (max_retries=%s) ===\\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "{retries}"
+            curl -fsSL "{params.url}" -o "$tmp_file"
+            mv "$tmp_file" "{output}"
         }} 2>>"{log}"
         """
 

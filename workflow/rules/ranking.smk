@@ -14,8 +14,11 @@ rule download_hpo_genes:
     retries: 3
     shell:
         """
-        mkdir -p "$(dirname {output})" "$(dirname {log})"
-        curl -fsSL "{params.url}" -o "{output}" 2>"{log}"
+        mkdir -p "$(dirname "{output}")" "$(dirname "{log}")"
+        {{
+            printf "=== attempt %s (retry=%s) ===\\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "{retries}"
+            curl -fsSL "{params.url}" -o "{output}"
+        }} 2>>"{log}"
         """
 
 
